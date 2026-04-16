@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monu Kumar Electrician Services</title>
+<style>
+body {font-family: Arial; margin:0; padding:0; background:#f5f5f5;}
+header {background:#007BFF; color:white; padding:15px; text-align:center;}
+nav {background:#333; padding:10px; text-align:center;}
+nav a {color:white; margin:10px; text-decoration:none;}
+section {padding:20px;}
+.card {background:white; padding:15px; margin:10px; border-radius:8px; box-shadow:0 0 10px rgba(0,0,0,0.1);} 
+button {background:#007BFF; color:white; padding:10px; border:none; border-radius:5px; cursor:pointer;}
+input, textarea {width:100%; padding:8px; margin:5px 0;}
+footer {background:#333; color:white; text-align:center; padding:10px;}
+</style>
+</head>
+<body><header>
+<h1>Monu Kumar Electrician & AC Repair</h1>
+<p>मोबाइल: 9598 44 55 09 | लोकेशन: Chandigarh</p>
+</header><nav>
+<a href="#services">सेवाएं</a>
+<a href="#booking">बुकिंग</a>
+<a href="#review">रिव्यू</a>
+</nav><section id="services">
+<h2>हमारी सेवाएं</h2>
+<div class="card">✔ बिजली वायरिंग</div>
+<div class="card">✔ पंखा / लाइट रिपेयर</div>
+<div class="card">✔ AC Repair & Service</div>
+<div class="card">✔ इन्वर्टर इंस्टॉलेशन</div>
+</section><section id="booking">
+<h2>सर्विस बुक करें</h2>
+<div class="card">
+<form onsubmit="bookingSubmit(event)">
+<input type="text" placeholder="आपका नाम" required>
+<input type="tel" placeholder="मोबाइल नंबर" required>
+<input type="datetime-local" required>
+<textarea placeholder="समस्या लिखें"></textarea>
+<button type="submit">बुक करें</button>
+</form>
+<p id="bookingMsg"></p>
+</div>
+</section><section id="review">
+<h2>रिव्यू दें</h2>
+<div class="card">
+<form onsubmit="reviewSubmit(event)">
+<input type="text" placeholder="आपका नाम" required>
+<textarea placeholder="अपना रिव्यू लिखें" required></textarea>
+<button type="submit">सबमिट करें</button>
+</form>
+<div id="reviews"></div>
+</div>
+</section><footer>
+<p>© 2026 Monu Kumar Electrician Services</p>
+</footer><script>
+function bookingSubmit(e) {
+ e.preventDefault();
+ document.getElementById("bookingMsg").innerText = "आपकी बुकिंग सफलतापूर्वक हो गई है!";
+}
+
+function reviewSubmit(e) {
+ e.preventDefault();
+ let name = e.target[0].value;
+ let review = e.target[1].value;
+ let div = document.createElement("div");
+ div.className = "card";
+ div.innerHTML = "<b>" + name + "</b><p>" + review + "</p>";
+ document.getElementById("reviews").appendChild(div);
+ e.target.reset();
+}
+</script></body>
+</html>
